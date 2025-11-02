@@ -1,0 +1,299 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="css/layout.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/dashboard.style.css" />
+    <title>Dashboard</title>
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-left">
+        <a href="index.html" class="nav-brand">
+          <img src="assets/logo/logo ut.png" alt="UT" class="nav-logo" />
+        </a>
+      </div>
+
+      <nav class="nav-center" aria-label="Main menu">
+        <ul class="nav-menu">
+          <li><a href="dashboard.html" class="active">Dashboard</a></li>
+          <li><a href="stock.html">Informasi Bahan Ajar</a></li>
+          <li><a href="trackingPengiriman.html">Tracking Pengiriman</a></li>
+          <li class="has-submenu">
+            <a href="#" aria-haspopup="true" aria-expanded="false">Laporan ▾</a>
+            <ul class="submenu" role="menu" aria-label="Laporan submenu">
+              <li><a href="laporan-monitoring.html">Monitoring Progress DO Bahan Ajar</a></li>
+              <li><a href="laporan-rekap.html">Rekap Bahan Ajar</a></li>
+            </ul>
+          </li>
+          <li><a href="histori-transaksi.html">Histori Transaksi Bahan Ajar</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <button id="logoutTopBtn" class="btn-logout">Keluar</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="dashboard-container">
+        <!-- Greeting Section -->
+        <div class="greeting-section">
+          <div class="greeting-content">
+            <div id="userGreeting" class="greeting-text"></div>
+            <p class="greeting-subtitle">Selamat datang kembali di Sistem Informasi Tracking dan Tracing Aset (SITTA)</p>
+          </div>
+          <div class="user-info-badge">
+            <div class="badge-item">
+              <span class="badge-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+              </span>
+              <div>
+                <div class="badge-label">Role</div>
+                <div class="badge-value" id="userRole">-</div>
+              </div>
+            </div>
+            <div class="badge-item">
+              <span class="badge-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                </svg>
+              </span>
+              <div>
+                <div class="badge-label">Email</div>
+                <div class="badge-value" id="userEmail">-</div>
+              </div>
+            </div>
+            <div class="badge-item">
+              <span class="badge-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+              </span>
+              <div>
+                <div class="badge-label">Lokasi</div>
+                <div class="badge-value" id="userLokasi">-</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+          <div class="stat-card stat-primary">
+            <div class="stat-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/>
+              </svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-label">Total Bahan Ajar</div>
+              <div class="stat-value" id="totalBahanAjar">0</div>
+            </div>
+          </div>
+
+          <div class="stat-card stat-success">
+            <div class="stat-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20 2H4c-1 0-2 .9-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V4c0-1.1-1-2-2-2zm-5 12H9v-2h6v2zm5-7H4V4h16v3z"/>
+              </svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-label">Total Stok</div>
+              <div class="stat-value" id="totalStok">0</div>
+            </div>
+          </div>
+
+          <div class="stat-card stat-warning">
+            <div class="stat-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 18.5c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5-1.5.67-1.5 1.5.67 1.5 1.5 1.5zm1.5-9H17V12h4.46L19.5 9.5zM6 18.5c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5-1.5.67-1.5 1.5.67 1.5 1.5 1.5zM20 8l3 4v5h-2c0 1.66-1.34 3-3 3s-3-1.34-3-3H9c0 1.66-1.34 3-3 3s-3-1.34-3-3H1V6c0-1.11.89-2 2-2h14v4h3z"/>
+              </svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-label">Pengiriman Aktif</div>
+              <div class="stat-value" id="totalPengiriman">0</div>
+            </div>
+          </div>
+
+          <div class="stat-card stat-info">
+            <div class="stat-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+              </svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-label">Total Pengguna</div>
+              <div class="stat-value" id="totalPengguna">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+          <!-- Recent Materials -->
+          <div class="dashboard-card">
+            <div class="card-header">
+              <h3>Bahan Ajar Terbaru</h3>
+              <a href="stock.html" class="card-link">Lihat Semua →</a>
+            </div>
+            <div class="card-body">
+              <div id="recentMaterials" class="materials-list"></div>
+            </div>
+          </div>
+
+          <!-- Active Shipments -->
+          <div class="dashboard-card">
+            <div class="card-header">
+              <h3>Status Pengiriman</h3>
+              <a href="trackingPengiriman.html" class="card-link">Tracking →</a>
+            </div>
+            <div class="card-body">
+              <div id="activeShipments" class="shipments-list"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script>
+      (function () {
+        try {
+          var raw = sessionStorage.getItem('loggedUser');
+          if (!raw) {
+            window.location.href = 'index.html';
+            return;
+          }
+          
+          var u = JSON.parse(raw);
+          var name = u && (u.nama || u.email) ? (u.nama || u.email) : 'Pengguna';
+          
+          // Greeting with time-based message
+          var now = new Date();
+          var h = now.getHours();
+          var part = (h < 12) ? 'pagi' : (h < 16 ? 'siang' : (h < 19 ? 'sore' : 'malam'));
+          
+          // SVG icons for greeting
+          var iconSvg = '';
+          if (h < 12) {
+            iconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:32px;height:32px;"><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/></svg>';
+          } else if (h < 16) {
+            iconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:32px;height:32px;"><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/></svg>';
+          } else if (h < 19) {
+            iconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:32px;height:32px;"><path d="M20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69zM12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm0-10c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/></svg>';
+          } else {
+            iconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:32px;height:32px;"><path d="M9 2c-1.05 0-2.05.16-3 .46 4.06 1.27 7 5.06 7 9.54 0 4.48-2.94 8.27-7 9.54.95.3 1.95.46 3 .46 5.52 0 10-4.48 10-10S14.52 2 9 2z"/></svg>';
+          }
+          
+          var greetingWord = 'Selamat ' + part;
+          
+          var greetingEl = document.getElementById('userGreeting');
+          if (greetingEl) {
+            greetingEl.innerHTML = iconSvg + ' <span class="greeting">' + greetingWord + ',</span> <strong class="greeting-name">' + escapeHtml(name) + '!</strong>';
+          }
+
+          // Set user details
+          document.getElementById('userEmail').textContent = u.email || '-';
+          document.getElementById('userRole').textContent = u.role || '-';
+          document.getElementById('userLokasi').textContent = u.lokasi || '-';
+
+          // Calculate statistics
+          var totalBahanAjar = window.dataBahanAjar ? window.dataBahanAjar.length : 0;
+          var totalStok = window.dataBahanAjar ? window.dataBahanAjar.reduce(function(sum, item) {
+            return sum + (item.stok || 0);
+          }, 0) : 0;
+          var totalPengiriman = window.dataTracking ? Object.keys(window.dataTracking).length : 0;
+          var totalPengguna = window.dataPengguna ? window.dataPengguna.length : 0;
+
+          document.getElementById('totalBahanAjar').textContent = totalBahanAjar;
+          document.getElementById('totalStok').textContent = totalStok.toLocaleString();
+          document.getElementById('totalPengiriman').textContent = totalPengiriman;
+          document.getElementById('totalPengguna').textContent = totalPengguna;
+
+          renderRecentMaterials();
+
+          
+          renderActiveShipments();
+
+
+          var logoutTop = document.getElementById('logoutTopBtn');
+          if (logoutTop) {
+            logoutTop.addEventListener('click', function () {
+              sessionStorage.removeItem('loggedUser');
+              location.href = 'index.html';
+            });
+          }
+        } catch (err) {
+          console.error(err);
+          window.location.href = 'index.html';
+        }
+
+        function renderRecentMaterials() {
+          var container = document.getElementById('recentMaterials');
+          if (!container) return;
+          
+          var materials = window.dataBahanAjar || [];
+          var recent = materials.slice(0, 3);
+          
+          if (recent.length === 0) {
+            container.innerHTML = '<p class="empty-state">Belum ada data bahan ajar</p>';
+            return;
+          }
+
+          container.innerHTML = '';
+          recent.forEach(function(item) {
+            var div = document.createElement('div');
+            div.className = 'material-item';
+            div.innerHTML = 
+              '<div class="material-info">' +
+                '<div class="material-code">' + escapeHtml(item.kodeBarang) + '</div>' +
+                '<div class="material-name">' + escapeHtml(item.namaBarang) + '</div>' +
+                '<div class="material-meta">Edisi ' + escapeHtml(item.edisi) + ' • ' + item.stok + ' stok</div>' +
+              '</div>' +
+              '<div class="material-badge">' + escapeHtml(item.jenisBarang) + '</div>';
+            container.appendChild(div);
+          });
+        }
+
+        function renderActiveShipments() {
+          var container = document.getElementById('activeShipments');
+          if (!container) return;
+          
+          var shipments = window.dataTracking || {};
+          var shipmentList = Object.values(shipments);
+          
+          if (shipmentList.length === 0) {
+            container.innerHTML = '<p class="empty-state">Belum ada data pengiriman</p>';
+            return;
+          }
+
+          container.innerHTML = '';
+          shipmentList.forEach(function(item) {
+            var statusClass = item.status === 'Dikirim' ? 'status-success' : 'status-warning';
+            var div = document.createElement('div');
+            div.className = 'shipment-item';
+            div.innerHTML = 
+              '<div class="shipment-info">' +
+                '<div class="shipment-do">' + escapeHtml(item.nomorDO) + '</div>' +
+                '<div class="shipment-name">' + escapeHtml(item.nama) + '</div>' +
+                '<div class="shipment-meta">' + escapeHtml(item.ekspedisi) + ' • ' + item.tanggalKirim + '</div>' +
+              '</div>' +
+              '<div class="shipment-status ' + statusClass + '">' + escapeHtml(item.status) + '</div>';
+            container.appendChild(div);
+          });
+        }
+
+        function escapeHtml(s) {
+          return String(s).replace(/[&<>"']/g, function (m) {
+            return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[m];
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,215 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="css/layout.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/informasiBahanAjar.style.css" />
+    <title>Informasi Bahan Ajar</title>
+  </head>
+  <body>
+    <!-- Navbar (moved inline so layout.html is not needed) -->
+    <header class="navbar">
+      <div class="nav-left">
+        <a href="index.html" class="nav-brand">
+          <img src="assets/logo/logo ut.png" alt="UT" class="nav-logo" />
+        </a>
+      </div>
+
+      <nav class="nav-center" aria-label="Main menu">
+        <ul class="nav-menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="stock.html" class="active">Informasi Bahan Ajar</a></li>
+          <li><a href="trackingPengiriman.html" >Tracking Pengiriman</a></li>
+          <li class="has-submenu">
+            <a href="#" aria-haspopup="true" aria-expanded="false">Laporan ▾</a>
+            <ul class="submenu" role="menu" aria-label="Laporan submenu">
+              <li><a href="laporanMonitoring.html">Monitoring Progress DO Bahan Ajar</a></li>
+              <li><a href="laporanRekap.html">Rekap Bahan Ajar</a></li>
+            </ul>
+          </li>
+          <li><a href="historiTransaksi.html">Histori Transaksi Bahan Ajar</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <button id="logoutTopBtn" class="btn-logout">Keluar</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="info-section">
+        <h1>Informasi Bahan Ajar</h1>
+
+        <!-- Form untuk menambah bahan ajar baru -->
+        <div class="add-form-container">
+          <h2>Tambah Bahan Ajar Baru</h2>
+          <form id="formTambahBahan" class="add-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="inputKodeLokasi">Kode Lokasi</label>
+                <input type="text" id="inputKodeLokasi" placeholder="Contoh: 0TMP01" required />
+              </div>
+              <div class="form-group">
+                <label for="inputKodeBarang">Kode Barang</label>
+                <input type="text" id="inputKodeBarang" placeholder="Contoh: ASIP4301" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="inputNamaBarang">Nama Barang</label>
+                <input type="text" id="inputNamaBarang" placeholder="Contoh: Pengantar Ilmu Komunikasi" required />
+              </div>
+              <div class="form-group">
+                <label for="inputJenisBarang">Jenis Barang</label>
+                <input type="text" id="inputJenisBarang" placeholder="Contoh: BMP" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="inputEdisi">Edisi</label>
+                <input type="text" id="inputEdisi" placeholder="Contoh: 2" required />
+              </div>
+              <div class="form-group">
+                <label for="inputStok">Stok</label>
+                <input type="number" id="inputStok" placeholder="Contoh: 100" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="inputCover">Cover (URL)</label>
+              <input type="text" id="inputCover" placeholder="Contoh: img/cover.jpg" />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Tambah Bahan Ajar</button>
+          </form>
+        </div>
+
+        <!-- List Data Bahan Ajar -->
+        <div class="list-container">
+          <h2>Daftar Bahan Ajar</h2>
+          <div id="listBahanAjar" class="bahan-ajar-grid">
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Include data.js -->
+    <script src="js/data.js"></script>
+    <script>
+      (function () {
+        // Render list card dari dataBahanAjar
+        function renderTable() {
+          var container = document.getElementById('listBahanAjar');
+          container.innerHTML = '';
+          
+          if (!window.dataBahanAjar || !Array.isArray(window.dataBahanAjar)) {
+            container.innerHTML = '<p style="text-align:center;padding:2rem;color:#666;">Data tidak tersedia</p>';
+            return;
+          }
+
+          window.dataBahanAjar.forEach(function (item, index) {
+            var card = document.createElement('div');
+            card.className = 'bahan-ajar-card';
+            
+            var coverUrl = item.cover || 'https://via.placeholder.com/300x200?text=No+Cover';
+            
+            card.innerHTML = 
+              '<div class="card-cover">' +
+                '<img src="' + escapeHtml(coverUrl) + '" alt="' + escapeHtml(item.namaBarang || 'Cover') + '" onerror="this.src=\'https://via.placeholder.com/300x200?text=No+Image\'" />' +
+              '</div>' +
+              '<div class="card-body">' +
+                '<div class="card-field">' +
+                  '<div class="field-label">Kode Lokasi</div>' +
+                  '<div class="field-value">' + escapeHtml(item.kodeLokasi || '-') + '</div>' +
+                '</div>' +
+                '<div class="card-field">' +
+                  '<div class="field-label">Kode Barang</div>' +
+                  '<div class="field-value">' + escapeHtml(item.kodeBarang || '-') + '</div>' +
+                '</div>' +
+                '<div class="card-field">' +
+                  '<div class="field-label">Nama Barang</div>' +
+                  '<div class="field-value">' + escapeHtml(item.namaBarang || '-') + '</div>' +
+                '</div>' +
+                '<div class="card-field">' +
+                  '<div class="field-label">Jenis Barang</div>' +
+                  '<div class="field-value">' + escapeHtml(item.jenisBarang || '-') + '</div>' +
+                '</div>' +
+                '<div class="card-field">' +
+                  '<div class="field-label">Edisi</div>' +
+                  '<div class="field-value">' + escapeHtml(item.edisi || '-') + '</div>' +
+                '</div>' +
+                '<div class="card-field">' +
+                  '<div class="field-label">Stok</div>' +
+                  '<div class="field-value">' + escapeHtml(String(item.stok || 0)) + '</div>' +
+                '</div>' +
+              '</div>';
+            
+            container.appendChild(card);
+          });
+        }
+
+        // Tambah bahan ajar baru
+        function tambahBahanAjar(e) {
+          e.preventDefault();
+          
+          var newItem = {
+            kodeLokasi: document.getElementById('inputKodeLokasi').value.trim(),
+            kodeBarang: document.getElementById('inputKodeBarang').value.trim(),
+            namaBarang: document.getElementById('inputNamaBarang').value.trim(),
+            jenisBarang: document.getElementById('inputJenisBarang').value.trim(),
+            edisi: document.getElementById('inputEdisi').value.trim(),
+            stok: parseInt(document.getElementById('inputStok').value) || 0,
+            cover: document.getElementById('inputCover').value.trim()
+          };
+
+          if (window.dataBahanAjar) {
+            window.dataBahanAjar.push(newItem);
+          }
+
+          renderTable();
+
+          document.getElementById('formTambahBahan').reset();
+
+          alert('Bahan ajar berhasil ditambahkan!');
+        }
+
+        function escapeHtml(text) {
+          var div = document.createElement('div');
+          div.textContent = text;
+          return div.innerHTML;
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+          renderTable();
+          
+          var form = document.getElementById('formTambahBahan');
+          if (form) {
+            form.addEventListener('submit', tambahBahanAjar);
+          }
+        });
+      })();
+    </script>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        var raw = sessionStorage.getItem('loggedUser');
+        if (!raw) {
+          window.location.href = 'index.html';
+          return;
+        }
+
+        var logoutBtn = document.getElementById('logoutTopBtn');
+        if (logoutBtn) {
+          logoutBtn.addEventListener('click', function () {
+            sessionStorage.removeItem('loggedUser');
+            window.location.href = 'index.html';
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
